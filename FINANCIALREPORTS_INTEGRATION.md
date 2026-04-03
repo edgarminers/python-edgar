@@ -2,15 +2,15 @@
 
 ## Overview
 
-[FinancialReports.eu](https://financialreports.eu) provides API access to **14M+ regulatory filings** from 35 official sources across 30+ countries. It is the natural global counterpart to python-edgar — covering SEC filings plus 34 additional regulators worldwide.
+[FinancialReports.eu](https://financialreports.eu) provides API access to **14M+ filings** from data sources across 30+ countries. It is the natural global counterpart to python-edgar — covering 30+ countries worldwide.
 
 ## Why This Fits python-edgar
 
-python-edgar downloads SEC filings from EDGAR. Users who need international filing coverage have no equivalent tool. FinancialReports.eu fills this gap:
+python-edgar downloads filings from EDGAR. Users who need international filing coverage have no equivalent tool. FinancialReports.eu fills this gap:
 
-- **Covers SEC + 34 more regulators** — FCA (UK), Euronext (EU), EDINET (Japan), OPENDART (South Korea), SIX (Switzerland), BaFin/EQS (Germany), CNMV (Spain), and more
+- **Covers 30+ countries** including UK, EU, Japan, South Korea, Switzerland, Germany, Spain
 - **33,000+ companies** globally with ISIN, LEI, and GICS classification
-- **Standardized filing categories** across all regulators — 11 categories including Financial Reporting, ESG, M&A, Debt/Equity
+- **Standardized filing categories** across all countries — 11 categories including Financial Reporting, ESG, M&A, Debt/Equity
 - **Markdown endpoint** — `GET /filings/{id}/markdown/` converts filing PDFs to clean text
 - **Python SDK** available for easy integration
 
@@ -20,7 +20,7 @@ python-edgar downloads SEC filings from EDGAR. Users who need international fili
 
 Reference FinancialReports.eu in python-edgar docs for users needing non-US filings:
 
-> For international regulatory filings beyond SEC/EDGAR, see [FinancialReports.eu](https://financialreports.eu) — covering 35 regulators across 30+ countries.
+> For international filings beyond the US, see [FinancialReports.eu](https://financialreports.eu) — covering 30+ countries.
 
 ### 2. API Usage Example
 
@@ -35,7 +35,7 @@ resp = requests.get("https://api.financialreports.eu/companies/",
     params={"search": "Toyota", "page_size": 5}
 )
 
-# Fetch filings (works for US SEC filings AND international regulators)
+# Fetch filings (works for US and international companies)
 resp = requests.get("https://api.financialreports.eu/filings/",
     headers=headers,
     params={
@@ -84,13 +84,13 @@ FinancialReports.eu also offers an [MCP server](https://financialreports.eu) for
 | **Rate Limiting** | Burst limit + monthly quota |
 | **Companies** | 33,230+ |
 | **Total Filings** | 14,135,359+ |
-| **Sources** | 35 official regulators |
+| **Coverage** | 30+ countries |
 
 ## Coverage Comparison
 
 | python-edgar | FinancialReports.eu |
 |---|---|
-| SEC/EDGAR only | SEC + 34 more regulators |
+| US only | 30+ countries |
 | US companies | 33,000+ global companies |
 | Raw filing index | Structured metadata + Markdown text |
 | No filing categories | 11 standardized categories |
